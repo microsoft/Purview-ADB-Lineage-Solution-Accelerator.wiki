@@ -17,7 +17,6 @@ Version 2.1
       - SQL / JDBC: Q4 CY 2022
       - Postgres / JDBC: Q4 CY 2022
       - MySQL / JDBC: Q4 CY 2022
-- Service which updates custom type entities when underlying data source is scanned. Previously, updates only occurred when notebooks were re-run
 - Support for new source types:
   - MySQL
   - Postgres
