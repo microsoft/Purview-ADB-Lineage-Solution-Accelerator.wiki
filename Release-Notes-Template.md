@@ -3,40 +3,41 @@
 * These release notes provide information about new features, fixes, and updates that are included in the latest update release.
 * We often roll out features (and sometimes even fixes) to Current over a period of time. If you don’t see something described below right away, you can expect it soon
 
-## ADB to Purview Connector Solution Accelerator - Version 2.1
+## ADB to Purview Connector Solution Accelerator - Version 2.3.1
 
-Version 2.1
+Version 2.3.1
 
 ## Features
-- Support for OpenLineage version 13 
-- Column level lineage support in parser for Hive and Hive Delta
-  - Note column lineage support for other sources will be coming as OpenLineage supports them
-    - OpenLineage column support anticipated roadmap
-      - ABFSS: September
-      - WASBS: September
-      - SQL / JDBC: Q4 CY 2022
-      - Postgres / JDBC: Q4 CY 2022
-      - MySQL / JDBC: Q4 CY 2022
-- Support for new source types:
-  - MySQL
-  - Postgres
-- ADB managed Hive table lineage support
+- Rolled back support of Delta Merge statement. There was a false positive in our test suite but additional tests were added and verified that Delta Merge is still not supported due to proprietary implementation from Databricks.
 
 ## Major Bug Fixes
-- OpenLineage 13 resolves SaveAsTable driver crash issue
+- Fixed issue with Library definition in Job Tasks causing deserialization error (#177)
+- Fixed issue where mount points refer to nested folder (#175)
+
 
 ## Other
-- Improved documentation for custom source configuration
-- Created custom source gallery adding ADLS Gen 1
+- Added a utility for removing spaces from OlToPurviewMapping.json `./deployment/util/mappings-remove-spaces.py`
 
-## Upgrade from 2.0 to 2.1
+## Upgrade from 2.3.0 to 2.3.1
 
 ### OpenLineage / Databricks Installation
 
-* Remove the openlineage-spark-0.11.0.jar and install the openlineage-spark-0.13.0.jar
+* No changes to the OpenLineage / Databricks Installation
 
 ### Changes to Function App Settings
 
-* Update `OlToPurviewMappings` with the latest mappings found in the [deployment/infra/OlToPurviewMappings.json](https://github.com/microsoft/Purview-ADB-Lineage-Solution-Accelerator/blob/release/2.0/deployment/infra/OlToPurviewMappings.json) file.
+* Update `OlToPurviewMappings` with the latest mappings found in the [deployment/infra/OlToPurviewMappings.json](https://github.com/microsoft/Purview-ADB-Lineage-Solution-Accelerator/blob/release/2.3/deployment/infra/OlToPurviewMappings.json) file.
 
-## Auto-Generated What's Changed
+### Changes to Function App
+
+You will need to deploy the *updated* function code to Azure. You can do so with either of the following:
+
+- Cloning the repo and deploying via VS code's Azure Functions Extension.
+- Using the Azure CLI to do a zip push deployment with the 2.3.0 zip release artifact.
+
+```
+az functionapp deployment source config-zip \
+-g <RESOURCE_GROUP_NAME> \
+-n <FUNCTION_SERVICE_NAME> \
+--src <PATH_TO_RELEASE_ZIP_FILE> 
+```
